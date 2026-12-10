@@ -38,12 +38,15 @@ class HandleInertiaRequests extends Middleware
 
             'digitalLinks' => fn () => DigitalLink::where('is_active', true)
                 ->orderBy('sort_order')
+                ->orderBy('id')
                 ->get([
                     'id',
                     'title',
                     'slug',
                     'description',
                     'category',
+                    'url',
+                    'is_active',
                 ]),
         ];
     }

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
 import { AnimatePresence, motion } from "motion/react";
@@ -19,6 +18,8 @@ type DigitalLink = {
     slug: string;
     description: string | null;
     category: string;
+    url: string | null;
+    is_active: boolean;
 };
 
 type SharedProps = {
@@ -111,6 +112,10 @@ export default function PublicNavbar() {
         "Manajemen Sekolah",
     ];
 
+    const activeDigitalLinks = (digitalLinks ?? []).filter(
+        (item) => item.is_active && item.url?.trim()
+    );
+
     const openDigitalMenu = () => setShowDigitalMenu(true);
     const closeDigitalMenu = () => setShowDigitalMenu(false);
 
@@ -139,45 +144,27 @@ export default function PublicNavbar() {
 
                 {/* Navigasi Desktop */}
                 <nav className="hidden items-center gap-7 text-sm font-semibold text-[#526982] lg:flex">
-                    <Link
-                        href="/"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/" className="transition hover:text-[#2466AA]">
                         Beranda
                     </Link>
 
-                    <Link
-                        href="/profil"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/profil" className="transition hover:text-[#2466AA]">
                         Profil
                     </Link>
 
-                    <Link
-                        href="/#program"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/#program" className="transition hover:text-[#2466AA]">
                         Program
                     </Link>
 
-                    <Link
-                        href="/agenda"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/agenda" className="transition hover:text-[#2466AA]">
                         Agenda
                     </Link>
 
-                    <Link
-                        href="/berita"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/berita" className="transition hover:text-[#2466AA]">
                         Berita
                     </Link>
 
-                    <Link
-                        href="/#kontak"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/#kontak" className="transition hover:text-[#2466AA]">
                         Kontak
                     </Link>
 
@@ -189,9 +176,7 @@ export default function PublicNavbar() {
                     >
                         <button
                             type="button"
-                            onClick={() =>
-                                setShowDigitalMenu(!showDigitalMenu)
-                            }
+                            onClick={() => setShowDigitalMenu(!showDigitalMenu)}
                             className={`flex items-center gap-2 py-3 transition hover:text-[#2466AA] ${
                                 showDigitalMenu ? "text-[#2466AA]" : ""
                             }`}
@@ -200,13 +185,8 @@ export default function PublicNavbar() {
                             Pusat Digital
 
                             <motion.span
-                                animate={{
-                                    rotate: showDigitalMenu ? 180 : 0,
-                                }}
-                                transition={{
-                                    duration: 0.2,
-                                    ease: "easeInOut",
-                                }}
+                                animate={{ rotate: showDigitalMenu ? 180 : 0 }}
+                                transition={{ duration: 0.2, ease: "easeInOut" }}
                                 className="text-xs"
                             >
                                 ⌄
@@ -220,13 +200,12 @@ export default function PublicNavbar() {
                                     initial="hidden"
                                     animate="visible"
                                     exit="exit"
-                                    className="absolute right-0 top-full z-[100] w-[340px] pt-1 origin-top-right"
+                                    className="absolute right-0 top-full z-[100] w-[min(850px,90vw)] origin-top-right pt-2"
                                 >
-                                    <div className="rounded-2xl border border-[#E5EAF1] bg-white p-3 shadow-xl">
+                                    <div className="grid grid-cols-3 gap-5 rounded-2xl border border-[#E5EAF1] bg-white p-5 shadow-xl">
                                         {categories.map((category, categoryIndex) => {
-                                            const links = digitalLinks.filter(
-                                                (item) =>
-                                                    item.category === category,
+                                            const links = activeDigitalLinks.filter(
+                                                (item) => item.category === category
                                             );
 
                                             if (links.length === 0) return null;
@@ -240,56 +219,53 @@ export default function PublicNavbar() {
                                                     transition={{
                                                         delay: categoryIndex * 0.05,
                                                     }}
-                                                    className="px-3 py-2"
+                                                    className="min-w-0"
                                                 >
-                                                    <p className="mb-2 text-xs font-extrabold uppercase tracking-wider text-[#D09C20]">
+                                                    <p className="mb-3 border-b border-[#E5EAF1] pb-3 text-xs font-extrabold uppercase tracking-wider text-[#D09C20]">
                                                         {category}
                                                     </p>
 
-                                                    {links.map((item, index) => {
-                                                        const Icon =
-                                                            getDigitalLinkIcon(
-                                                                item.title,
-                                                            );
+                                                    <div className="flex flex-col gap-1">
+                                                        {links.map((item, index) => {
+                                                            const Icon = getDigitalLinkIcon(item.title);
 
-                                                        return (
-                                                            <motion.a
-                                                                key={item.id}
-                                                                href={`/pusat-digital/${item.slug}`}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                variants={itemVariants}
-                                                                initial="hidden"
-                                                                animate="visible"
-                                                                transition={{
-                                                                    delay: index * 0.035,
-                                                                }}
-                                                                whileHover={{
-                                                                    x: 4,
-                                                                }}
-                                                                className="flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[#EAF2FF]"
-                                                            >
-                                                                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#2466AA]">
-                                                                    <Icon
-                                                                        size={18}
-                                                                        strokeWidth={2}
-                                                                    />
-                                                                </div>
+                                                            return (
+                                                                <motion.a
+                                                                    key={item.id}
+                                                                    href={item.url!}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    variants={itemVariants}
+                                                                    initial="hidden"
+                                                                    animate="visible"
+                                                                    transition={{
+                                                                        delay: index * 0.035,
+                                                                    }}
+                                                                    whileHover={{ x: 4 }}
+                                                                    className="flex items-start gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-[#EAF2FF]"
+                                                                >
+                                                                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#2466AA]">
+                                                                        <Icon
+                                                                            size={18}
+                                                                            strokeWidth={2}
+                                                                        />
+                                                                    </div>
 
-                                                                <div>
-                                                                    <span className="block text-sm font-semibold text-[#173B68]">
-                                                                        {item.title}
-                                                                    </span>
-
-                                                                    {item.description && (
-                                                                        <span className="mt-1 block text-xs font-normal leading-relaxed text-[#718096]">
-                                                                            {item.description}
+                                                                    <div className="min-w-0">
+                                                                        <span className="block text-sm font-semibold leading-snug text-[#173B68]">
+                                                                            {item.title}
                                                                         </span>
-                                                                    )}
-                                                                </div>
-                                                        </motion.a>
-                                                    );
-                                                })}
+
+                                                                        {item.description && (
+                                                                            <span className="mt-1 block text-xs font-normal leading-relaxed text-[#718096]">
+                                                                                {item.description}
+                                                                            </span>
+                                                                        )}
+                                                                    </div>
+                                                                </motion.a>
+                                                            );
+                                                        })}
+                                                    </div>
                                                 </motion.div>
                                             );
                                         })}
@@ -304,45 +280,27 @@ export default function PublicNavbar() {
             {/* Navigasi Mobile */}
             <div className="border-t border-gray-100 px-5 py-3 lg:hidden">
                 <nav className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-[#526982]">
-                    <Link
-                        href="/"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/" className="transition hover:text-[#2466AA]">
                         Beranda
                     </Link>
 
-                    <Link
-                        href="/profil"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/profil" className="transition hover:text-[#2466AA]">
                         Profil
                     </Link>
 
-                    <Link
-                        href="/#program"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/#program" className="transition hover:text-[#2466AA]">
                         Program
                     </Link>
 
-                    <Link
-                        href="/agenda"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/agenda" className="transition hover:text-[#2466AA]">
                         Agenda
                     </Link>
 
-                    <Link
-                        href="/berita"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/berita" className="transition hover:text-[#2466AA]">
                         Berita
                     </Link>
 
-                    <Link
-                        href="/#kontak"
-                        className="transition hover:text-[#2466AA]"
-                    >
+                    <Link href="/#kontak" className="transition hover:text-[#2466AA]">
                         Kontak
                     </Link>
 
@@ -350,22 +308,15 @@ export default function PublicNavbar() {
                     <div className="relative">
                         <button
                             type="button"
-                            onClick={() =>
-                                setShowDigitalMenu(!showDigitalMenu)
-                            }
+                            onClick={() => setShowDigitalMenu(!showDigitalMenu)}
                             className="flex items-center gap-2 transition hover:text-[#2466AA]"
                             aria-expanded={showDigitalMenu}
                         >
                             Pusat Digital
 
                             <motion.span
-                                animate={{
-                                    rotate: showDigitalMenu ? 180 : 0,
-                                }}
-                                transition={{
-                                    duration: 0.2,
-                                    ease: "easeInOut",
-                                }}
+                                animate={{ rotate: showDigitalMenu ? 180 : 0 }}
+                                transition={{ duration: 0.2, ease: "easeInOut" }}
                                 className="text-xs"
                             >
                                 ⌄
@@ -382,9 +333,8 @@ export default function PublicNavbar() {
                                     className="absolute left-0 top-full z-[100] mt-3 w-[min(340px,85vw)] origin-top-left rounded-2xl border border-[#E5EAF1] bg-white p-3 shadow-xl"
                                 >
                                     {categories.map((category, categoryIndex) => {
-                                        const links = digitalLinks.filter(
-                                            (item) =>
-                                                item.category === category,
+                                        const links = activeDigitalLinks.filter(
+                                            (item) => item.category === category
                                         );
 
                                         if (links.length === 0) return null;
@@ -405,33 +355,26 @@ export default function PublicNavbar() {
                                                 </p>
 
                                                 {links.map((item, index) => {
-                                                    const Icon =
-                                                        getDigitalLinkIcon(
-                                                            item.title,
-                                                        );
+                                                    const Icon = getDigitalLinkIcon(item.title);
 
                                                     return (
                                                         <motion.a
                                                             key={item.id}
-                                                            href={`/pusat-digital/${item.slug}`}
+                                                            href={item.url!}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
+                                                            onClick={() => setShowDigitalMenu(false)}
                                                             variants={itemVariants}
                                                             initial="hidden"
                                                             animate="visible"
                                                             transition={{
                                                                 delay: index * 0.035,
                                                             }}
-                                                            whileHover={{
-                                                                x: 4,
-                                                            }}
+                                                            whileHover={{ x: 4 }}
                                                             className="flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[#EAF2FF]"
                                                         >
                                                             <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#2466AA]">
-                                                                <Icon
-                                                                    size={18}
-                                                                    strokeWidth={2}
-                                                                />
+                                                                <Icon size={18} strokeWidth={2} />
                                                             </div>
 
                                                             <div>
@@ -460,4 +403,3 @@ export default function PublicNavbar() {
         </motion.header>
     );
 }
-    

@@ -242,16 +242,6 @@ Route::get('/berita/{slug}', function ($slug) {
 
 
 // ============================================================
-// HALAMAN DETAIL PUSAT DIGITAL
-// ============================================================
-
-// Route untuk menampilkan detail tautan pusat digital berdasarkan slug.
-// Proses pengambilan data ditangani oleh DigitalLinkController.
-Route::get('/pusat-digital/{slug}', [DigitalLinkController::class, 'show'])
-    ->name('digital-links.show');
-
-
-// ============================================================
 // ROUTE PENGATURAN
 // ============================================================
 

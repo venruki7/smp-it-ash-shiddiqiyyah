@@ -1,24 +1,4 @@
-
 import { Head, Link, useForm } from "@inertiajs/react";
-import DigitalLinkEditor from "@/components/digital-link-editor";
-
-const readImageAsBase64 = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-
-        reader.onload = () => {
-            if (typeof reader.result === "string") {
-                resolve(reader.result);
-            } else {
-                reject(new Error("Gagal membaca gambar."));
-            }
-        };
-
-        reader.onerror = () => reject(new Error("Gagal membaca gambar."));
-
-        reader.readAsDataURL(file);
-    });
-};
 
 const inputClass =
     "w-full box-border rounded-lg border border-input bg-background px-[13px] py-[11px] text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20";
@@ -35,8 +15,6 @@ export default function DigitalLinkCreate() {
         description: "",
         category: "Informasi Sekolah",
         url: "",
-        content: "",
-        image_data: "",
         sort_order: "0",
         is_active: true,
     });
@@ -65,7 +43,7 @@ export default function DigitalLinkCreate() {
                         </h1>
 
                         <p className="mt-[5px] text-sm text-muted-foreground">
-                            Tambahkan layanan baru ke menu Pusat Digital.
+                            Tambahkan layanan eksternal baru ke menu Pusat Digital.
                         </p>
                     </div>
 
@@ -146,9 +124,11 @@ export default function DigitalLinkCreate() {
                             )}
                         </div>
 
-                        {/* URL */}
+                        {/* URL Eksternal */}
                         <div className="mb-5">
-                            <label className={labelClass}>URL Layanan</label>
+                            <label className={labelClass}>
+                                URL Eksternal
+                            </label>
 
                             <input
                                 type="url"
@@ -163,81 +143,9 @@ export default function DigitalLinkCreate() {
                             {errors.url && (
                                 <p className={errorClass}>{errors.url}</p>
                             )}
-                        </div>
-
-                        {/* Konten Halaman */}
-                        <div className="mb-5">
-                            <label className={labelClass}>
-                                Konten Halaman
-                            </label>
-
-                            <DigitalLinkEditor
-                                content={data.content}
-                                onChange={(content) =>
-                                    setData("content", content)
-                                }
-                            />
-
-                            {errors.content && (
-                                <p className={errorClass}>
-                                    {errors.content}
-                                </p>
-                            )}
-                        </div>
-
-                        {/* Gambar Halaman */}
-                        <div className="mb-5">
-                            <label className={labelClass}>
-                                Gambar Halaman
-                            </label>
-
-                            <input
-                                type="file"
-                                accept="image/jpeg,image/png,image/webp"
-                                onChange={async (e) => {
-                                    const file = e.target.files?.[0];
-
-                                    if (!file) return;
-
-                                    if (
-                                        ![
-                                            "image/jpeg",
-                                            "image/png",
-                                            "image/webp",
-                                        ].includes(file.type)
-                                    ) {
-                                        alert(
-                                            "Format gambar harus JPG, PNG, atau WEBP.",
-                                        );
-                                        e.target.value = "";
-                                        return;
-                                    }
-
-                                    if (file.size > 5 * 1024 * 1024) {
-                                        alert("Ukuran gambar maksimal 5 MB.");
-                                        e.target.value = "";
-                                        return;
-                                    }
-
-                                    try {
-                                        const base64 =
-                                            await readImageAsBase64(file);
-                                        setData("image_data", base64);
-                                    } catch {
-                                        alert("Gagal membaca gambar.");
-                                    }
-                                }}
-                                className={`${inputClass} file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1.5 file:font-semibold file:text-foreground cursor-pointer`}
-                            />
-
-                            {errors.image_data && (
-                                <p className={errorClass}>
-                                    {errors.image_data}
-                                </p>
-                            )}
 
                             <p className="mt-[6px] text-xs text-muted-foreground">
-                                Format JPG, PNG, atau WEBP. Maksimal 5 MB.
+                                Pengunjung akan langsung diarahkan ke alamat URL ini.
                             </p>
                         </div>
 
@@ -279,7 +187,7 @@ export default function DigitalLinkCreate() {
                                 onChange={(e) =>
                                     setData(
                                         "is_active",
-                                        e.target.value === "1",
+                                        e.target.value === "1"
                                     )
                                 }
                                 className={inputClass}
@@ -307,7 +215,7 @@ export default function DigitalLinkCreate() {
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="rounded-lg bg-primary px-5 py-[11px] font-bold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+                                className="cursor-pointer rounded-lg bg-primary px-5 py-[11px] font-bold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
                             >
                                 {processing
                                     ? "Menyimpan..."
