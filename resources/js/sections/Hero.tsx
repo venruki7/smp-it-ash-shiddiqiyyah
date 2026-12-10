@@ -40,24 +40,6 @@ export default function Hero({ profile }: { profile: SchoolProfile | null }) {
                                         }}
                                         className="relative z-10 max-w-3xl px-7 py-20 sm:px-14 lg:px-20"
                                     >
-                                        {/* Label */}
-                                        <motion.div
-                                            variants={{
-                                                hidden: { opacity: 0, y: 20 },
-                                                visible: {
-                                                    opacity: 1,
-                                                    y: 0,
-                                                    transition: {
-                                                        duration: 0.6,
-                                                        ease: "easeOut",
-                                                    },
-                                                },
-                                            }}
-                                            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-4 py-2 text-xs font-semibold tracking-wide text-white backdrop-blur-sm sm:text-sm"
-                                        >
-                                            <span className="h-2 w-2 rounded-full bg-[#F4C84A]" />
-                                            SEKOLAH ISLAM TERPADU
-                                        </motion.div>
 
                                         {/* Main Heading */}
                                         <motion.h1

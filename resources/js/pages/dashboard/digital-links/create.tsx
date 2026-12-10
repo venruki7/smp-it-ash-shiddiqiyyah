@@ -131,7 +131,7 @@ export default function DigitalLinkCreate() {
                             </label>
 
                             <input
-                                type="url"
+                                type="text"
                                 value={data.url}
                                 onChange={(e) =>
                                     setData("url", e.target.value)

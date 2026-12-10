@@ -10,6 +10,7 @@ import {
     Users,
     Wallet,
     Building2,
+    ShieldCheck,
 } from "lucide-react";
 
 type DigitalLink = {
@@ -32,6 +33,7 @@ type SharedProps = {
 function getDigitalLinkIcon(title: string) {
     const name = title.toLowerCase();
 
+    if (name.includes("admin")) return ShieldCheck;
     if (name.includes("website")) return Globe;
     if (name.includes("ppdb")) return UserPlus;
     if (name.includes("akademik")) return GraduationCap;

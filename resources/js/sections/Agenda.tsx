@@ -67,7 +67,7 @@ export default function Agenda({ events }: { events: EventItem[] }) {
                                                     behavior: "smooth",
                                                 })
                                             }
-                                            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D8E2EF] bg-white text-[#173B68] shadow-sm transition hover:border-[#2466AA] hover:bg-[#2466AA] hover:text-white"
+                                            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D8E2EF] bg-white text-[#173B68] shadow-sm transition hover:border-[#2466AA] hover:bg-[#2466AA] hover:text-white cursor-pointer"
                                             aria-label="Geser agenda ke kiri"
                                         >
                                             <ArrowLeft size={20} />
@@ -81,7 +81,7 @@ export default function Agenda({ events }: { events: EventItem[] }) {
                                                     behavior: "smooth",
                                                 })
                                             }
-                                            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D8E2EF] bg-white text-[#173B68] shadow-sm transition hover:border-[#2466AA] hover:bg-[#2466AA] hover:text-white"
+                                            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D8E2EF] bg-white text-[#173B68] shadow-sm transition hover:border-[#2466AA] hover:bg-[#2466AA] hover:text-white cursor-pointer"
                                             aria-label="Geser agenda ke kanan"
                                         >
                                             <ArrowRight size={20} />

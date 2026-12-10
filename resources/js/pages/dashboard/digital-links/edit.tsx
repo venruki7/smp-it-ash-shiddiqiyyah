@@ -145,7 +145,7 @@ export default function EditDigitalLink({
                             </label>
 
                             <input
-                                type="url"
+                                type="text"
                                 value={data.url}
                                 onChange={(e) =>
                                     setData("url", e.target.value)
