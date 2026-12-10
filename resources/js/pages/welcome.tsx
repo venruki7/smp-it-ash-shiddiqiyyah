@@ -5,12 +5,10 @@ import Programs from "@/sections/Programs";
 import Agenda from "@/sections/Agenda";
 import SchoolLife from "@/sections/SchoolLife";
 import News from "@/sections/News";
-import Gallery from "@/sections/Gallery";
 import CTA from "@/sections/CTA";
 import Footer from "@/sections/Footer";
 import type {
     NewsItem,
-    GalleryItem,
     ProgramItem,
     EventItem,
     SchoolProfile,
@@ -27,7 +25,6 @@ export default function Welcome() {
     } = usePage<{
         auth?: { user?: unknown };
         news?: NewsItem[];
-        galleries?: GalleryItem[];
         programs?: ProgramItem[];
         events?: EventItem[];
         profile: SchoolProfile | null;
@@ -52,7 +49,6 @@ export default function Welcome() {
                     <Agenda events={events} />
                     <SchoolLife />
                     <News publishedNews={publishedNews} />
-                    <Gallery galleries={galleries} />
                     <CTA profile={profile} />
                 </main>
 

@@ -28,12 +28,6 @@ export default function SchoolLife() {
                                             pengalaman, persahabatan, kegiatan, dan
                                             kesempatan untuk mencoba hal-hal baru.
                                         </p>
-                                        <a
-                                            href="#galeri"
-                                            className="mt-8 inline-flex rounded-full bg-[#173B68] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#2466AA]"
-                                        >
-                                            Lihat kegiatan sekolah →
-                                        </a>
                                     </div>
                                 </div>
                             </section>

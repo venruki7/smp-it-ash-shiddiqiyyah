@@ -8,14 +8,6 @@ export type NewsItem = {
     published_at: string | null;
 };
 
-export type GalleryItem = {
-    id: number;
-    title: string;
-    description: string | null;
-    image: string;
-    is_published: boolean;
-};
-
 export type ProgramItem = {
     id: number;
     title: string;

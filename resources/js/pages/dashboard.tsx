@@ -2,7 +2,6 @@
 import { Head, Link } from "@inertiajs/react";
 import {
     Newspaper,
-    Images,
     School,
     GraduationCap,
     CalendarDays,
@@ -13,8 +12,6 @@ import { dashboard } from "@/routes";
 type DashboardStats = {
     news: number;
     published_news: number;
-    gallery: number;
-    published_gallery: number;
     programs: number;
     published_programs: number;
     events: number;
@@ -29,14 +26,6 @@ const menus = [
         color: "#EAF2FF",
         accent: "#2563EB",
         icon: Newspaper,
-    },
-    {
-        title: "Kelola Galeri",
-        description: "Kelola foto dokumentasi kegiatan sekolah.",
-        href: "/gallery",
-        color: "#FFF4D8",
-        accent: "#D49A16",
-        icon: Images,
     },
     {
         title: "Profil Sekolah",
@@ -103,12 +92,6 @@ export default function Dashboard({ stats }: { stats: DashboardStats }) {
                                 total: stats.news,
                                 published: stats.published_news,
                                 color: "#2563EB",
-                            },
-                            {
-                                title: "Total Galeri",
-                                total: stats.gallery,
-                                published: stats.published_gallery,
-                                color: "#D49A16",
                             },
                             {
                                 title: "Total Program",

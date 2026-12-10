@@ -14,13 +14,6 @@ type SchoolProfile = {
     email: string | null;
 };
 
-type GalleryItem = {
-    id: number;
-    title: string;
-    description: string | null;
-    image: string;
-};
-
 type DigitalLinkItem = {
     id: number;
     title: string;
@@ -31,11 +24,9 @@ type DigitalLinkItem = {
 
 export default function ProfileIndex({
     profile,
-    galleries,
     digitalLinks,
 }: {
     profile: SchoolProfile | null;
-    galleries: GalleryItem[];
     digitalLinks: DigitalLinkItem[];
 }) {
     const [showDigitalMenu, setShowDigitalMenu] = useState(false);
@@ -91,12 +82,6 @@ export default function ProfileIndex({
                                 className="transition hover:text-[#2466AA]"
                             >
                                 Berita
-                            </a>
-                            <a
-                                href="/#galeri"
-                                className="transition hover:text-[#2466AA]"
-                            >
-                                Galeri
                             </a>
                             <a
                                 href="/#kontak"
@@ -218,12 +203,6 @@ export default function ProfileIndex({
                                 className="transition hover:text-[#2466AA]"
                             >
                                 Berita
-                            </a>
-                            <a
-                                href="/#galeri"
-                                className="transition hover:text-[#2466AA]"
-                            >
-                                Galeri
                             </a>
                             <a
                                 href="/#kontak"

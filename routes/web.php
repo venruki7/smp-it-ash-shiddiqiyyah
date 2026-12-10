@@ -6,12 +6,10 @@ use Illuminate\Support\Facades\Route;
 // Mengimpor model untuk mengambil data dari tabel database.
 use App\Models\News;
 use App\Models\Program;
-use App\Models\Gallery;
 use App\Models\Event;
 
 // Mengimpor controller untuk mengelola fitur website.
 use App\Http\Controllers\NewsController;
-use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\SchoolProfileController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\EventController;
@@ -33,13 +31,6 @@ Route::get('/', function () {
     $news = News::where('is_published', true)
         ->latest('published_at')
         ->take(3)
-        ->get();
-
-    // Mengambil maksimal 6 foto galeri yang sudah dipublikasikan.
-    // Data diurutkan berdasarkan waktu pembuatan terbaru.
-    $galleries = Gallery::where('is_published', true)
-        ->latest()
-        ->take(6)
         ->get();
 
     // Mengambil data profil sekolah pertama dari database.
@@ -65,7 +56,6 @@ Route::get('/', function () {
     // sekaligus mengirimkan data yang diperlukan halaman tersebut.
     return Inertia::render('welcome', [
         'news' => $news, // Data berita terbaru.
-        'galleries' => $galleries, // Data galeri sekolah.
         'profile' => $profile, // Data profil sekolah.
         'programs' => $programs, // Data program sekolah.
         'events' => $events, // Data agenda sekolah.
@@ -110,10 +100,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 'news' => News::count(),
                 'published_news' => News::where('is_published', true)->count(),
 
-                // Menghitung seluruh foto galeri dan foto yang sudah dipublikasikan.
-                'gallery' => Gallery::count(),
-                'published_gallery' => Gallery::where('is_published', true)->count(),
-
                 // Menghitung seluruh program dan program yang sudah dipublikasikan.
                 'programs' => Program::count(),
                 'published_programs' => Program::where('is_published', true)->count(),
@@ -131,9 +117,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Secara otomatis menyediakan route index, create, store,
     // show, edit, update, dan destroy.
     Route::resource('news', NewsController::class);
-
-    // Route resource untuk mengelola galeri sekolah.
-    Route::resource('gallery', GalleryController::class);
 
     // Route untuk menampilkan formulir pengeditan profil sekolah.
     Route::get('/school-profile', [SchoolProfileController::class, 'edit'])
@@ -192,28 +175,6 @@ Route::get('/berita', function () {
     ]);
 
 })->name('news.index');
-
-
-// ============================================================
-// HALAMAN GALERI SEKOLAH
-// ============================================================
-
-// Route untuk menampilkan seluruh foto galeri yang sudah dipublikasikan.
-Route::get('/galeri', function () {
-
-    // Mengambil seluruh data galeri yang sudah dipublikasikan.
-    // Foto diurutkan berdasarkan waktu pembuatan terbaru.
-    $galleries = Gallery::where('is_published', true)
-        ->latest()
-        ->get();
-
-    // Menampilkan halaman galeri dan mengirimkan data foto.
-    return Inertia::render('gallery/index', [
-        'galleries' => $galleries,
-    ]);
-
-})->name('gallery.public');
-
 
 // ============================================================
 // HALAMAN DAFTAR AGENDA

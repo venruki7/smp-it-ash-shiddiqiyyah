@@ -20,7 +20,6 @@ void createInertiaApp({
             case name === "programs/show":
             case name === "news/index":
             case name === "news/show":
-            case name === "gallery/index":
                 return null;
 
             case name.startsWith("auth/"):

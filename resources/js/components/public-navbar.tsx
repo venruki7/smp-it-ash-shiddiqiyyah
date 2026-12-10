@@ -175,13 +175,6 @@ export default function PublicNavbar() {
                     </Link>
 
                     <Link
-                        href="/galeri"
-                        className="transition hover:text-[#2466AA]"
-                    >
-                        Galeri
-                    </Link>
-
-                    <Link
                         href="/#kontak"
                         className="transition hover:text-[#2466AA]"
                     >
@@ -344,13 +337,6 @@ export default function PublicNavbar() {
                         className="transition hover:text-[#2466AA]"
                     >
                         Berita
-                    </Link>
-
-                    <Link
-                        href="/galeri"
-                        className="transition hover:text-[#2466AA]"
-                    >
-                        Galeri
                     </Link>
 
                     <Link

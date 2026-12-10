@@ -43,11 +43,6 @@ const mainNavItems: NavItem[] = [
         icon: Newspaper,
     },
     {
-        title: "Galeri",
-        href: "/gallery",
-        icon: Images,
-    },
-    {
         title: "Profil Sekolah",
         href: "/school-profile",
         icon: School,

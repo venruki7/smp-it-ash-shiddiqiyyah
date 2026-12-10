@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\SchoolProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use App\Models\Gallery;
 use App\Models\DigitalLink;
 use Inertia\Inertia;
 
@@ -75,17 +74,12 @@ class SchoolProfileController extends Controller
 {
     $profile = SchoolProfile::first();
 
-    $galleries = Gallery::where('is_published', true)
-        ->latest()
-        ->get();
-
     $digitalLinks = DigitalLink::where('is_active', true)
     ->orderBy('sort_order')
     ->get();
 
     return Inertia::render('profil/index', [
         'profile' => $profile,
-        'galleries' => $galleries,
         'digitalLinks' => $digitalLinks,
     ]);
 }
